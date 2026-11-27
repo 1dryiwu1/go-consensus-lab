@@ -1,0 +1,14 @@
+{
+  "uuid": "93865109-ab41-416d-aa29-b9a2221a0cd3",
+  "type": "v3",
+  "title": "补全 Raft、Paxos 与 PBFT 共识逻辑",
+  "topic": "Consensus",
+  "tags": [],
+  "singleVariant": true,
+  "gradingMethod": "Manual",
+  "workspaceOptions": {
+    "image": "consensus-go-workspace:v1",
+    "enableNetworking": false
+  }
+}
+

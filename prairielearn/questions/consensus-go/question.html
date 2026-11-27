@@ -1,0 +1,10 @@
+<pl-question-panel>
+  <p>打开工作空间，完成 Raft、Paxos、PBFT 各两道 Go 补全题。先阅读每处 TODO 前的源码注释，按边界示例自检。每题先编译并观察集群，再运行全部测试。</p>
+  <pl-workspace></pl-workspace>
+</pl-question-panel>
+<p>逐题导出全部测试的 JSON，并提交一次 Raft 选举前后对照、一次 Paxos 值继承和一次 PBFT 冲突提案的分析。</p>
+<pl-file-upload file-names="timeout-results.json, votes-results.json, quorum-results.json, adopt-results.json, pbftfilter-results.json, pbftcommit-results.json"></pl-file-upload>
+<pl-string-input answers-name="analysis" label="观察与分析" size="70"></pl-string-input>
+<pl-submission-panel><pl-file-preview></pl-file-preview></pl-submission-panel>
+
+

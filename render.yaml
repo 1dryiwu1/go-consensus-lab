@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: go-consensus-lab
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/exercises
+    envVars:
+      - key: PORT
+        value: "8088"
+      - key: CONSENSUS_PUBLIC
+        value: "1"

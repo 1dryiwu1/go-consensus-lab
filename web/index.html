@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共识算法实验测试</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header class="heading"><h1>共识算法实验测试</h1></header>
+  <section class="workspace" aria-label="实验控制台">
+    <nav class="menubar" aria-label="实验导航">
+      <div class="protocols" aria-label="共识算法"><button data-protocol="raft" aria-pressed="true">Raft</button><button data-protocol="paxos" aria-pressed="false">Paxos</button><button data-protocol="pbft" aria-pressed="false">PBFT</button></div>
+    </nav>
+    <div class="controls has-seed">
+      <div><label for="exercise">实验任务 <span class="line-count">补写 1 行</span></label><select id="exercise"></select></div>
+      <div><label for="scenario">测试场景</label><select id="scenario"></select></div>
+      <div id="seed-field"><label for="seed">Raft 随机种子</label><input id="seed" type="number" value="42" min="0" max="2147483647"></div>
+      <div class="actions"><button class="primary" id="run">编译并运行</button><button id="tests">运行全部测试</button></div>
+    </div>
+    <dl id="cluster-summary" class="cluster-summary" aria-label="集群概况"></dl>
+    <div class="monitor" id="network">
+      <section class="panel roster" aria-labelledby="nodes-title">
+        <h2 class="bar" id="nodes-title">节点列表</h2>
+        <div id="node-list" class="node-list"></div>
+      </section>
+      <section class="panel inspector" aria-labelledby="inspect-title">
+        <h2 class="bar" id="inspect-title">节点详情</h2>
+        <div id="node-inspector"></div>
+      </section>
+      <section class="panel network" aria-labelledby="network-title">
+        <div class="bar"><h2 id="network-title">网络拓扑</h2><span id="status" role="status">等待运行</span></div>
+        <div id="graph" class="graph" aria-label="节点网络，选择节点查看详情">
+          <canvas id="edges" aria-hidden="true"></canvas>
+        </div>
+        <div class="graph-key"><span><i></i> 可达</span><span><i class="active"></i> 本帧有消息</span><span><i class="offline"></i> 有节点停机</span></div>
+        <div class="graph-footer"><span id="result">运行后显示节点角色及连接状态</span><time id="time">— ms</time></div>
+      </section>
+    </div>
+    <div class="replay" id="replay" hidden>
+      <button type="button" id="replay-prev">上一事件</button><button type="button" id="replay-next">下一事件</button>
+      <label for="frame-position">运行回放</label><input id="frame-position" type="range" min="0" max="0" value="0">
+      <output id="frame-position-label" for="frame-position"></output><button type="button" id="replay-end">回到结果</button>
+    </div>
+    <section class="panel states" aria-labelledby="states-title">
+      <h2 class="bar" id="states-title">节点状态</h2>
+      <div class="table-scroll"><table id="nodes"></table></div>
+    </section>
+    <section class="panel messages" aria-labelledby="messages-title">
+      <div class="bar"><h2 id="messages-title">协议消息</h2><span id="message-count"></span></div>
+      <div class="message-filter"><label><input type="checkbox" id="message-filter"> 仅看选中节点</label><span id="message-filter-node"></span></div>
+      <div class="table-scroll message-scroll"><table><thead><tr><th scope="col">时间</th><th scope="col">发送 → 接收</th><th scope="col">消息</th><th scope="col">内容</th><th scope="col">处理结果</th></tr></thead><tbody id="message-rows"></tbody></table></div>
+    </section>
+  </section>
+  <section class="panel source-panel" id="source" aria-labelledby="source-title">
+    <div class="bar"><h2 id="source-title">Go 实验源码</h2><span id="saved"></span></div>
+    <div class="source-instructions">
+      <div><h3 id="task"></h3><p id="prompt"></p></div>
+      <button type="button" id="jump">查看注释与补全处</button>
+    </div>
+    <div class="filebar"><span id="source-file">worker/main.go</span><span>补写 1 行 · return 已给出</span></div>
+    <div id="editor" class="editor" tabindex="0" aria-label="完整 Go 实验源码"></div>
+    <pre id="error" role="alert" hidden></pre>
+  </section>
+  <div class="observations" id="results">
+    <section class="panel" aria-labelledby="events-title"><div class="bar"><h2 id="events-title">事件时间线</h2><button id="export" disabled>导出 JSON</button></div><ol id="events"><li class="muted">暂无事件</li></ol></section>
+    <section class="panel" aria-labelledby="checks-title"><h2 class="bar" id="checks-title">实验验证</h2><div id="checks" class="checks">运行后查看当前场景结果，或一次测试三个场景。</div></section>
+  </div>
+</main>
+</body>
+</html>
+
+
+
+
+
+

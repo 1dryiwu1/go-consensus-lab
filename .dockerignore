@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!go.mod
+!main.go
+!web/
+!web/**
+!worker/
+!worker/**

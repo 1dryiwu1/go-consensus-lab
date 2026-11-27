@@ -1,0 +1,7 @@
+{
+  "name": "DLT 103",
+  "title": "区块链共识算法实验",
+  "assessmentSets": [{"name":"Lab","abbreviation":"Lab","heading":"实验","color":"blue1"}],
+  "topics": [{"name":"Consensus","color":"blue1","description":"Paxos、Raft 与 PBFT"}]
+}
+

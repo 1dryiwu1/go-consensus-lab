@@ -1,0 +1,11 @@
+{
+  "uuid": "3376db9b-12f6-45f9-aa72-c76b12da52c5",
+  "type": "Homework",
+  "set": "Lab",
+  "number": "3",
+  "title": "实验 3 · Go 共识算法",
+  "allowAccess": [{"credit":100}],
+  "zones": [{"questions":[{"id":"consensus-go","manualPoints":6}]}]
+}
+
+
