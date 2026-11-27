@@ -28,6 +28,7 @@ function make(tag, label, className) {
 }
 
 async function api(path, method = "GET", body) {
+  if (globalThis.browserLabAPI) return globalThis.browserLabAPI(path, method, body);
   const options = {method};
   if (body !== undefined) {
     options.headers = {"Content-Type": "application/json", "X-Consensus-Lab": "1"};
@@ -465,7 +466,7 @@ async function run(test) {
     while (true) {
       const state = await api("run?id=" + id + "&from=" + recording.frames.length);
       if (state.status === "error") throw new Error(state.error);
-      get("status").textContent = state.status === "compiling" ? "正在编译 Go" : "正在运行";
+      get("status").textContent = state.status === "compiling" ? (globalThis.browserLabAPI ? "正在准备工具链并编译 Go" : "正在编译 Go") : "正在运行";
       const previousCount = recording.frames.length;
       for (const frame of state.frames || []) {
         if (frame.checks && !recording.frames.some(item => item.checks)) get("checks").replaceChildren();
@@ -536,6 +537,7 @@ get("export").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 init();
+
 
 
 

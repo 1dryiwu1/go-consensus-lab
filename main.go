@@ -293,17 +293,38 @@ func fillHole(source, marker, replacement string) (string, bool) {
 	return prefix + replacement + suffix, true
 }
 
-func (s *server) source(w http.ResponseWriter, r *http.Request) {
-	source := s.workerSource
+func displaySource(source string) (string, error) {
 	for _, item := range exercises {
 		var ok bool
 		source, ok = fillHole(source, item.Marker, "/* TODO:"+item.ID+" */")
 		if !ok {
-			bad(w, 500, errors.New("找不到实验模板中的补全位置"))
-			return
+			return "", errors.New("找不到实验模板中的补全位置")
 		}
 	}
+	return source, nil
+}
+
+func (s *server) source(w http.ResponseWriter, r *http.Request) {
+	source, err := displaySource(s.workerSource)
+	if err != nil {
+		bad(w, 500, err)
+		return
+	}
 	reply(w, 200, map[string]string{"source": source, "file": "worker/main.go"})
+}
+
+func writePagesMetadata(template string) error {
+	source, err := displaySource(template)
+	if err != nil {
+		return err
+	}
+	tasks := make(map[string]any)
+	for _, item := range exercises {
+		tasks[item.ID] = map[string]any{"marker": item.Marker, "variables": variables[item.Marker], "scenarios": scenariosFor(item.Protocol)}
+	}
+	return json.NewEncoder(os.Stdout).Encode(map[string]any{
+		"exercises": exercises, "source": source, "file": "worker/main.go", "template": template, "tasks": tasks,
+	})
 }
 func (s *server) execute(ctx context.Context, ex exercise, req request, code string) error {
 	dir, err := os.MkdirTemp("", "consensus-go-")
@@ -453,6 +474,7 @@ func main() {
 	addr := flag.String("addr", "127.0.0.1:8088", "HTTP listening address")
 	drafts := flag.String("drafts", "", "workspace draft file")
 	public := flag.Bool("public", os.Getenv("CONSENSUS_PUBLIC") == "1", "isolate public browser workspaces")
+	pages := flag.Bool("pages-metadata", false, "write the browser lab metadata to stdout")
 	flag.Parse()
 	if !*public && *drafts == "" {
 		home, err := os.UserHomeDir()
@@ -464,6 +486,12 @@ func main() {
 	source, err := assets.ReadFile("worker/main.go")
 	if err != nil {
 		log.Fatal(err)
+	}
+	if *pages {
+		if err := writePagesMetadata(string(source)); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	web, err := fs.Sub(assets, "web")
 	if err != nil {

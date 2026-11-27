@@ -2,6 +2,12 @@
 
 本项目是 [PrairieLearn Community Edition](https://github.com/PrairieLearn/PrairieLearn) 的课程与工作空间扩展。由 PrairieLearn 提供课程、学生工作空间、提交和教师评分界面。共识模拟、Go 编译服务和实时面板在本目录。亦可在教师电脑上独立运行，课堂中的学生只需浏览器。
 
+## GitHub Pages 浏览器版
+
+[打开共识算法实验测试](https://1dryiwu1.github.io/go-consensus-lab/)。学生只需浏览器。首次运行会下载约 18 MiB 的压缩 Go 工具链。其后由浏览器 Worker 中的 Go 编译器和链接器把补全后的程序生成 WebAssembly，再运行原有 Go 仿真。草稿存在当前浏览器。测试、节点消息、运行回放与 JSON 导出使用同一套前端。
+
+GitHub Actions 使用仓库中的 Go 工具链构建静态资源，并发布到 Pages。可在本机用 Go 1.26 和 Node.js 22 或以上执行 `node pages/build.mjs`，随后用任意静态服务器打开生成的 `dist/`。Docker 和 PrairieLearn 保留服务器运行方式。
+
 ## 本机预览
 
 在本目录执行，要求主机安装 Go 1.23 或以上。
@@ -61,3 +67,4 @@ go run . -drafts "classroom.drafts.json"
 ## 公网演示部署
 
 仓库根目录的 `render.yaml` 配置了免费的 Docker Web Service。容器监听 8088，健康检查使用 `/api/exercises`。公网模式按浏览器会话隔离草稿和运行结果，可同时运行两项实验。草稿和运行记录保存在服务进程内存中，重启、休眠或会话逐出后需重新填写。可使用「导出 JSON」保留实验结果。公网浏览器使用 HTTPS。
+
